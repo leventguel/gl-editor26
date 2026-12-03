@@ -1,0 +1,11 @@
+SOURCE SPACE
+-----------
+editor buffer positions
+
+VISUAL SPACE
+------------
+rendered positions
+
+MATH CARET SPACE
+----------------
+internal formula navigation positions

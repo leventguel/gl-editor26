@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+# Launch SBCL, load the system, and run the editor
+rlwrap sbcl --load ~/quicklisp/setup.lisp \
+     --eval '(asdf:load-system :gl-editor)' \
+     --eval '(gl-editor.app.main:run-thread)'

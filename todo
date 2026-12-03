@@ -1,0 +1,45 @@
+Future renderer improvements:
+- MSDF fonts
+- Vector math glyphs
+- Stretchy operators
+- SVG export
+
+Math AST is authoritative.
+
+Editor rendering may:
+- scale
+- flatten
+- fold
+- focus
+- viewport
+- animate
+
+and/or
+
+- code folding
+- minimaps
+- semantic highlighting
+- inline previews
+- focus mode
+- viewport virtualization
+
+Print rendering must remain faithful.
+
+FIXES
+
+Coordinate model:
+
+Source space
+  - buffer offsets
+
+Logical space
+  - document/AST positions
+
+Visual space
+  - wrapped fragment positions
+
+Pixel space
+  - render coordinates
+
+Need persistent mapping between spaces.
+Cursor should navigate mappings, not lengths.

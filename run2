@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# Launch SBCL, load the system, and run the editor
+rlwrap sbcl \
+  --load ~/quicklisp/setup.lisp \
+  --eval '(setf *read-default-float-format* '\''single-float)' \
+  --eval '(eval-when (:compile-toplevel :load-toplevel :execute)
+	     (declaim (optimize
+		       (debug 3)
+   	               (safety 3)
+		       (speed 0))))' \
+  --eval '(asdf:load-system :gl-editor)'
+#  --eval '(gl-editor.app.main:run :mode :linear)'
