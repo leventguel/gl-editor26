@@ -25,6 +25,7 @@
            :editor-update-cursor
            :toggle-wrap-mode
            :toggle-follow-cursor
+	   :toggle-search
            :toggle-terminal))
 
 (in-package :gl-editor.render.editor)
@@ -275,6 +276,18 @@
            (if (editor-follow-cursor-p editor) "ON" "OFF"))
    2.0))
 
+(defun toggle-search (editor)
+
+  (let ((ui
+         (editor-search-state-ui-state
+          (editor-search-state editor))))
+
+    (setf (search-ui-state-active ui)
+          (not (search-ui-state-active ui))))
+
+  (recompute-editor-geometry editor)
+  (recompute-layout editor))
+
 (defun terminal-clamp-scroll (editor)
   (let* ((term         (editor-terminal editor))
          (lines        (terminal-lines term))
@@ -288,6 +301,7 @@
 
 (defun toggle-terminal (editor)
   (let ((term (editor-terminal editor)))
+    
     (setf (terminal-active-p term)
           (not (terminal-active-p term)))
 

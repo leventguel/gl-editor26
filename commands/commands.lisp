@@ -1230,9 +1230,7 @@
 ;;; Search commands NEW ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (defun search-open-command (editor)
-  (search-open editor)
-  (recompute-editor-geometry editor)
-  (recompute-layout editor))
+  (search-open editor))
 
 (defun search-close-command (editor)
   (search-close editor))

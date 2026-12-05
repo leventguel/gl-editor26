@@ -60,6 +60,8 @@
   (:import-from :gl-editor.render.editor
                 :recompute-layout
                 :redraw-editor
+		:toggle-search
+		:toggle-terminal
                 :toggle-wrap-mode)
   (:import-from :gl-editor.render.render-scrollbars
                 :horizontal-thumb-hit-p
@@ -143,6 +145,11 @@
 
 (defun handle-terminal-key-event (editor key shift ctrl alt)
   (let ((ts (editor-terminal editor)))
+
+    (when (and alt (eq key :t))
+      (toggle-terminal editor)
+      (return-from handle-terminal-key-event t))
+    
     (case key
       (:enter
        (terminal-submit-line editor)
@@ -233,7 +240,7 @@
      (fill-rectangle-command editor #\*))
 
     ((and alt (eq key :f))
-     (search-open-command editor)
+     (toggle-search editor)
      (if shift
 	 (search-previous-command editor)
 	 (search-next-command editor)))
@@ -302,8 +309,9 @@
     ((and ctrl shift alt (eq key :t))
      (terminal-set-mode-command editor :lisp-repl))
 
+
     ((and alt (eq key :t))
-     (toggle-terminal-command editor))
+     (toggle-terminal editor))
 
     ;; ------------------------------------------------------------
     ;; Movement + selection (delegated to modes)
