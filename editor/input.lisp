@@ -102,6 +102,7 @@
                 :toggle-global-mode
                 :toggle-visual-layout-mode-command
                 :replay-last-paste
+		:search-open-command
 		:search-next-command
 		:search-previous-command)
   (:import-from :gl-editor.scroll.scroll-logic
@@ -232,6 +233,7 @@
      (fill-rectangle-command editor #\*))
 
     ((and alt (eq key :f))
+     (search-open-command editor)
      (if shift
 	 (search-previous-command editor)
 	 (search-next-command editor)))
@@ -300,7 +302,7 @@
     ((and ctrl shift alt (eq key :t))
      (terminal-set-mode-command editor :lisp-repl))
 
-    ((and ctrl (eq key :t))
+    ((and alt (eq key :t))
      (toggle-terminal-command editor))
 
     ;; ------------------------------------------------------------

@@ -231,7 +231,7 @@
 
                     ;; draw search-bar in full-window space
                     (draw-search-bar editor *atlas*)
-                    ;;(recompute-editor-geometry editor)
+                    (recompute-editor-geometry editor)
                     ;;(recompute-layout editor)
 
                     ;; draw terminal in full-window space

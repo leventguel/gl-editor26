@@ -34,7 +34,7 @@
          (active (terminal-active-p ts)))
 
     (when active
-      (let* ((ascent       (glyph-atlas-ascent atlas))
+      (let* ((ascent       (round (glyph-atlas-ascent atlas)))
 	     (vp           (terminal-viewport ts))
              (x            (terminal-viewport-x ts))
              (y            (terminal-viewport-y ts))

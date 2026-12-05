@@ -293,6 +293,8 @@
 
   ;; editor
   (:import-from :gl-editor.render.editor
+		:recompute-editor-geometry
+		:recompute-layout
                 :toggle-follow-cursor
                 :toggle-terminal)
 
@@ -1228,7 +1230,9 @@
 ;;; Search commands NEW ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (defun search-open-command (editor)
-  (search-open editor))
+  (search-open editor)
+  (recompute-editor-geometry editor)
+  (recompute-layout editor))
 
 (defun search-close-command (editor)
   (search-close editor))

@@ -121,7 +121,7 @@
                            0))
          (status-h   (round (* 2 (glyph-atlas-line-height *atlas*))))
          (track-top  (editor-viewport-y vp))
-         (track-h    (if search-active (- (editor-viewport-height vp) 2) (editor-viewport-height vp)))
+         (track-h    (if search-active (- (editor-viewport-height vp) 0) (editor-viewport-height vp)))
          (track-w    (editor-viewport-width vp))
          ;; horizontal bar directly at bottom of editor viewport
          (h-y  (+ track-top track-h search-total-h status-h))) ;; scrollbars are rendered relative to status-bar

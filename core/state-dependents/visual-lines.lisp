@@ -740,10 +740,10 @@
 EDITOR controls wrap mode; layout always covers the entire buffer."
   (let ((cols-per-line
          (if (editor-wrap-mode editor)
-             (max 0 (floor viewport-width char-width))
+             (max 1 (floor viewport-width char-width))
              #|most-positive-fixnum|#
              ;; no wrap: use actual buffer width
-             (max 0 (editor-max-buffer-width editor))))	
+             (max 1 (editor-max-buffer-width editor))))	
         (fragments (make-array 0 :adjustable t :fill-pointer 0))
         (rows (make-hash-table))
         (line->rows (make-hash-table))

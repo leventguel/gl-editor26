@@ -243,12 +243,12 @@
 
         ;; remember current scroll for later restore
         (setf (editor-prev-scroll-x editor) (or (editor-scroll-x editor) 0))
-        (setf (editor-prev-scroll-y editor) (or (editor-scroll-y editor) 0))
+        (setf (editor-prev-scroll-y editor) (or (editor-scroll-y editor) 1))
         (setf (editor-wrap-mode editor) t)
 
         ;; choose where you want to start; top:
         (setf (editor-scroll-x editor) (min 0 (editor-prev-scroll-x editor)))
-        (setf (editor-scroll-y editor) (max 0 (editor-prev-scroll-y editor)))
+        (setf (editor-scroll-y editor) (max 1 (editor-prev-scroll-y editor)))
 
         ;;(recompute-layout editor)
 

@@ -11,6 +11,9 @@
                 :horizontal-thumb-hit-p
                 :vertical-thumb-geometry
                 :vertical-thumb-hit-p)
+  (:import-from :gl-editor.core.state-dependents.visual-lines
+		:visual-layout
+		:visual-layout-default-line-height)
   (:export
    :scrollbar-start-drag
    :scrollbar-drag-update
@@ -68,7 +71,7 @@
          (track-top (editor-viewport-y vp))
          (track-h   (editor-viewport-height vp))
 	 (track-h-content (* (editor-viewport-rows editor)
-			     (visual-layout-line-height (editor-visual-lines editor))))
+			     (visual-layout-default-line-height (editor-visual-lines editor))))
          (max-y     (editor-max-scroll-y editor))
          ;; current thumb geometry
          (thumb-y   (multiple-value-bind (ty th)
