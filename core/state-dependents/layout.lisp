@@ -512,13 +512,11 @@
 
          (if site
              (math-caret-site-pixel-x site)
-             ;;0
 	     (visual-fragment-logical-end frag)
 	     )))
 
       (t
        0
-       ;;(visual-fragment-logical-end frag)
        ))))
 
 (defun fragment-caret-offset-y (frag logical-col atlas)
@@ -557,7 +555,6 @@
 
 	 (if site
              (math-caret-site-pixel-y site)
-             ;;0
 	     (visual-fragment-logical-end frag)
 	     )))
 
@@ -1019,19 +1016,31 @@ absolute document-space translation."
 	    (setf
 
 	     (node-x cursor)
-	     (+ (visual-fragment-pos frag)
-		     (fragment-caret-offset-x
-                      frag
-                      logical-col
-                      char-width
-                      atlas))
-	     
+	     (let ((offset-x
+                    (fragment-caret-offset-x
+                     frag
+                     logical-col
+                     char-width
+                     atlas)))
+	       
+               (if offset-x
+                   (+ (visual-fragment-pos frag)
+                      offset-x)
+                   end
+                   ))
+
 	     (node-y cursor)
-	     (+ row-top
-		(fragment-caret-offset-y
-		 frag
-		 logical-col
-		 atlas))
+	     (let ((offset-y
+                    (fragment-caret-offset-y
+                     frag
+                     logical-col
+                     atlas)))
+	       
+               (if offset-y
+                   (+ row-top
+                      offset-y)
+                   end
+                   ))
 
 	     (node-height cursor) (round (glyph-atlas-line-height atlas)))
 

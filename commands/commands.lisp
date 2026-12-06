@@ -655,23 +655,27 @@
 	 
 	 (frag
 	  (or
-	   
+
+	   ;; At the math start, allow the math-left logic to see the math fragment.
+	   (math-fragment-at-left-boundary
+	    candidates
+	    (editor-cursor-x editor))
+
 	   (and (eq (editor-cursor-boundary-affinity editor)
 		    :text-before-math)
 		(text-fragment-at-boundary
 		 candidates
 		 :text-before-math
 		 (editor-cursor-x editor)))
-	   
+
 	   ;; If we are already at a stored boundary, use its owning math fragment.
 	   (and (editor-cursor-boundary editor)
 		(find-segment-candidate-of-type
 		 candidates
 		 'math-segment))
 
-
-	   ;; At the math start, allow the math-left logic to see the math fragment.
-	   (math-fragment-at-left-boundary
+	   ;; At the math end, allow the math-right logic to see the math fragment.
+	   (math-fragment-at-right-boundary
 	    candidates
 	    (editor-cursor-x editor))
 
@@ -681,13 +685,6 @@
 		 candidates
 		 :text-after-math
 		 (editor-cursor-x editor)))	     
-	   
-	   ;; Preserve the existing selection behavior elsewhere.
-	   #|
-	   (select-fragment-for-left-movement
-	    candidates
-	    (editor-cursor-x editor))
-	   |#
 	   
 	   (find-if
             (lambda (f)
@@ -817,7 +814,7 @@
 
         (when frag
           (let* ((line (buffer-line buf y))
-                (sx (min (fragment-edit-position frag x) (length line))))
+                 (sx (min (fragment-edit-position frag x) (length line))))
             (format t
                     "~&INSERT logical-x=~A source-x=~A~%"
                     x sx)
@@ -857,14 +854,12 @@
                                             (concatenate 'string
                                                          (subseq line 0 (1- sx))
                                                          (subseq line sx))))
-                     ;; Move cursor logically to (lx-1, ly)
-                     ;;(setf (editor-cursor-x editor) (max 0 lx)
-                     ;;      (editor-cursor-y editor) ly)))))
 
+                     ;; Move cursor logically to (lx-1, ly)
                      (if (and frag (typep (visual-fragment-segment frag) 'math-segment))
                          (setf (editor-cursor-x editor) (max 0 lx)
                                (editor-cursor-y editor) ly)
-                         (setf (editor-cursor-x editor) (max 0 sx)
+                         (setf (editor-cursor-x editor) (max 0 lx)
                                (editor-cursor-y editor) ly))
                      ))))
 
