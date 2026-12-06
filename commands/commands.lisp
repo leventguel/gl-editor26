@@ -805,9 +805,9 @@
          (x     (editor-cursor-x editor))
          (y     (editor-cursor-y editor))
 
-	 (layout (editor-visual-lines editor))
+         (layout (editor-visual-lines editor))
 
-	 (frag
+         (frag
           (find-if
            (lambda (f)
              (and (= (visual-fragment-logical-line f) y)
@@ -815,60 +815,83 @@
                   (<= x (visual-fragment-logical-end f))))
            (visual-layout-fragments layout))))
 
-	(when frag
-	  (let ((sx (fragment-edit-position frag x)))
-	    (format t
-		    "~&INSERT logical-x=~A source-x=~A~%"
-		    x sx)
-	    (format t "~&vis-frag-type=~A~%" (type-of (visual-fragment-segment frag)))
-    
-    (cond
-      ;; ============================================================
-      ;; VISUAL DELETE (wrap-mode ON)
-      ;; ============================================================
-      ((editor-wrap-mode editor)
-       ;; Convert logical → visual
-       (multiple-value-bind (vx vy)
-           (logical->visual editor y x)
-         (let ((new-vx (max 0 (1- vx))))
-           ;; Convert visual → logical
-           (multiple-value-bind (lx ly)
-               (visual->logical editor vy new-vx)
-             ;; Delete logical char at (lx, ly)
-             (let* ((line (buffer-line buf ly)))
-               (when (> sx 0)
-                 (buffer-replace-line buf ly
-                       (concatenate 'string
-                                    (subseq line 0 (1- sx))
-                                    (subseq line sx)))))
-               ;; Move cursor logically to (lx-1, ly)
-               (setf (editor-cursor-x editor) (max 0 lx)
-                     (editor-cursor-y editor) ly)))))
+        (when frag
+          (let* ((line (buffer-line buf y))
+                (sx (min (fragment-edit-position frag x) (length line))))
+            (format t
+                    "~&INSERT logical-x=~A source-x=~A~%"
+                    x sx)
+            (format t "~&vis-frag-type=~A~%" (type-of (visual-fragment-segment frag)))
 
-      ;; ============================================================
-      ;; LOGICAL DELETE (wrap-mode OFF)
-      ;; ============================================================
-      ((> x 0)
-       (let* ((line (buffer-line buf y)))
-         (buffer-replace-line buf y
-               (concatenate 'string
-                            (subseq line 0 (1- sx))
-                            (subseq line sx)))
-         (setf (editor-cursor-x editor) (1- x))))
+            (cond
 
-      ;; merge with previous line (unchanged)
-      ((> y 0)
-       (let* ((prev-line (buffer-line buf (1- y)))
-              (curr-line (buffer-line buf y))
-              (new-line  (concatenate 'string prev-line curr-line)))
-         (buffer-delete-line buf y)
-         (buffer-replace-line buf (1- y) new-line)
-         (setf (editor-cursor-y editor) (1- y)
-               (editor-cursor-x editor) (length prev-line))))
+              ;; start of line, not first line
+              ((and (= sx 0)
+                    (> y 0))
 
-      (t nil))
+               (let* ((prev-line (buffer-line buf (1- y)))
+                      (curr-line (buffer-line buf y))
+                      (new-line  (concatenate 'string prev-line curr-line)))
 
-  (sync-cursor-state editor)))))
+                 (buffer-delete-line buf y)
+                 (buffer-replace-line buf (1- y) new-line)
+
+                 (setf (editor-cursor-y editor) (1- y)
+                       (editor-cursor-x editor) (length prev-line))))
+
+              ;; ============================================================
+              ;; VISUAL DELETE (wrap-mode ON)
+              ;; ============================================================
+              ((editor-wrap-mode editor)
+               ;; Convert logical → visual
+               (multiple-value-bind (vx vy)
+                   (logical->visual editor y x)
+                 (let ((new-vx (max 0 (1- vx))))
+                   ;; Convert visual → logical
+                   (multiple-value-bind (lx ly)
+                       (visual->logical editor vy new-vx)
+                     ;; Delete logical char at (lx, ly)
+                     (let* ((line (buffer-line buf ly)))
+                       (when (> sx 0))
+                       (buffer-replace-line buf ly
+                                            (concatenate 'string
+                                                         (subseq line 0 (1- sx))
+                                                         (subseq line sx))))
+                     ;; Move cursor logically to (lx-1, ly)
+                     ;;(setf (editor-cursor-x editor) (max 0 lx)
+                     ;;      (editor-cursor-y editor) ly)))))
+
+                     (if (and frag (typep (visual-fragment-segment frag) 'math-segment))
+                         (setf (editor-cursor-x editor) (max 0 lx)
+                               (editor-cursor-y editor) ly)
+                         (setf (editor-cursor-x editor) (max 0 sx)
+                               (editor-cursor-y editor) ly))
+                     ))))
+
+              ;; ============================================================
+              ;; LOGICAL DELETE (wrap-mode OFF)
+              ;; ============================================================
+              ((> x 0)
+               (let* ((line (buffer-line buf y)))
+                 (buffer-replace-line buf y
+                                      (concatenate 'string
+                                                   (subseq line 0 (1- sx))
+                                                   (subseq line sx)))
+                 (setf (editor-cursor-x editor) (1- x))))
+
+              ;; merge with previous line (unchanged)
+              ((> y 0)
+               (let* ((prev-line (buffer-line buf (1- y)))
+                      (curr-line (buffer-line buf y))
+                      (new-line  (concatenate 'string prev-line curr-line)))
+                 (buffer-delete-line buf y)
+                 (buffer-replace-line buf (1- y) new-line)
+                 (setf (editor-cursor-y editor) (1- y)
+                       (editor-cursor-x editor) (length prev-line))))
+
+              (t nil))
+
+            (sync-cursor-state editor)))))
 
 ;;; ------------------------------------------------------------
 ;;; Delete forward (Delete key)
