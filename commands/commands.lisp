@@ -933,7 +933,7 @@
 
       (let* ((line (buffer-line buf ny))
              (len  (length line)))
-        (when (< nx len)
+        (when (<= nx len)
           (buffer-replace-line buf ny
                 (concatenate 'string
                              (subseq line 0 sx)
