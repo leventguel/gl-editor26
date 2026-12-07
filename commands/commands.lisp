@@ -850,12 +850,14 @@
                      ;; Delete logical char at (lx, ly)
                      (let* ((line (buffer-line buf ly)))
                        (when (> sx 0))
+		       ;; mutate in source space coords
                        (buffer-replace-line buf ly
                                             (concatenate 'string
                                                          (subseq line 0 (1- sx))
                                                          (subseq line sx))))
 
                      ;; Move cursor logically to (lx-1, ly)
+		     ;; but move in logical space coords
                      (if (and frag (typep (visual-fragment-segment frag) 'math-segment))
                          (setf (editor-cursor-x editor) (max 0 lx)
                                (editor-cursor-y editor) ly)

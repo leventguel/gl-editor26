@@ -510,9 +510,8 @@
 
          (format t "~&CHOSEN SITE=~S~%" site)
 
-         (if site
+         (when site
              (math-caret-site-pixel-x site)
-	     (visual-fragment-logical-end frag)
 	     )))
 
       (t
@@ -553,9 +552,8 @@
                  layout
                  math-offset)))
 
-	 (if site
+	 (when site
              (math-caret-site-pixel-y site)
-	     (visual-fragment-logical-end frag)
 	     )))
 
       (t
